@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Calculator } from 'lucide-react';
+import { Calculator, Menu, X } from 'lucide-react';
 import { SubNicheData } from '../types';
 import { SUB_NICHES } from '../data/niches';
 import Logo from './Logo';
@@ -20,6 +20,22 @@ export default function HeaderNav({
   onOpenPage,
 }: HeaderNavProps = {}) {
   const [activeTab, setActiveTab] = useState<'home' | 'calc' | 'cashflow' | 'benchmarks' | 'formula'>('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const siteLinks: { label: string; href: string }[] = [
+    { label: 'Home', href: '/' },
+    { label: 'CAC Payback Calculator', href: '/cac-calculator' },
+    { label: 'LTV Calculator', href: '/saas-ltv-calculator' },
+    { label: 'Churn Rate Calculator', href: '/saas-churn-rate-calculator' },
+    { label: 'Rule of 40 Calculator', href: '/rule-of-40-calculator' },
+    { label: 'Burn Multiple Calculator', href: '/saas-burn-multiple-calculator' },
+    { label: 'Magic Number Calculator', href: '/saas-magic-number-calculator' },
+    { label: 'SaaS Benchmarks', href: '/saas-benchmarks' },
+    { label: 'AI SaaS Gross Margins (Guide)', href: '/ai-saas-gross-margins' },
+    { label: 'NRR vs GRR (Guide)', href: '/nrr-vs-grr' },
+    { label: 'CAC Payback Benchmarks (Guide)', href: '/cac-payback-period-benchmarks' },
+    { label: 'Contact', href: '/contact' },
+  ];
 
   const scrollTo = (id: string, tab: 'home' | 'calc' | 'cashflow' | 'benchmarks' | 'formula') => {
     setActiveTab(tab);
@@ -111,6 +127,13 @@ export default function HeaderNav({
             >
               Methodology &amp; Math
             </button>
+            {/* CONTACT */}
+            <Link
+              href="/contact"
+              className="px-3 py-2 rounded-lg transition-colors cursor-pointer hover:text-indigo-900 hover:bg-slate-50"
+            >
+              Contact
+            </Link>
           </nav>
 
           {/* Model Selector Dropdown */}
@@ -148,8 +171,37 @@ export default function HeaderNav({
             <span className="hidden sm:inline">Launch Calculator</span>
             <span className="sm:hidden">Calculate</span>
           </button>
+
+          {/* Mobile Hamburger Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Drawer Menu */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-slate-200 px-4 py-2 shadow-xl max-h-[75vh] overflow-y-auto">
+          <nav className="flex flex-col text-sm font-semibold text-slate-700">
+            {siteLinks.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`py-3 hover:text-indigo-900 ${i < siteLinks.length - 1 ? 'border-b border-slate-100' : ''}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
