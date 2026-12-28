@@ -147,6 +147,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    // SaaS Quick Ratio and Net-New-MRR Waterfall guide
+    {
+      url: `${baseUrl}/saas-quick-ratio-mrr-waterfall`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   const dynamicRoutes: MetadataRoute.Sitemap = SUB_NICHES.map((niche) => ({
